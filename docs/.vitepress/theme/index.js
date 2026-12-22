@@ -1,3 +1,4 @@
+import mermaid from "mermaid";
 import DefaultTheme from "vitepress/theme";
 import { theme, useOpenapi } from "vitepress-openapi/client";
 import "vitepress-openapi/dist/style.css";
@@ -8,6 +9,12 @@ import mediumZoom from "medium-zoom";
 import spec from "../../public/openapi/butler_latest.json";
 import ResponsiveImage from "../components/ResponsiveImage.vue";
 import "./custom.css";
+
+// mermaid draws every .mermaid element on its own when the page has loaded.
+// vitepress-plugin-mermaid turns that off too late, with its first diagram, so
+// mermaid found the plugin's elements still empty and drew 'Syntax error in
+// text' in each, and readers saw that until the plugin's own drawing replaced it.
+mermaid.startOnLoad = false;
 
 export default {
   extends: DefaultTheme,
