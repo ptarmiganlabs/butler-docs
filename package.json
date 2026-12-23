@@ -26,8 +26,10 @@
   },
   "dependencies": {
     "medium-zoom": "^1.1.0",
-    "swagger-ui-dist": "^5.32.6",
-    "swagger-ui-react": "^5.32.6",
     "vitepress-openapi": "^0.2.0"
+  },
+  "overrides": {
+    "vite": "^6.4.6",
+    "katex": "^0.18.2"
   }
 }
